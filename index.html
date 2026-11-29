@@ -91,8 +91,8 @@
           <div class="project-body">
             <p class="project-tag">Open source · Legal data · v1.14</p>
             <h3>JITS Legal</h3>
-            <p>Indian court judgments, turned into clean, searchable data. JITS reads each judgment and pulls out the court, date, cited cases and the laws it invokes, including the 2024 switch from IPC/CrPC to BNS/BNSS.</p>
-            <p>There's no AI guessing involved. Every field comes from a written rule, so running it twice gives exactly the same result.</p>
+            <p>Indian court judgments, turned into clean, searchable data. JITS reads each judgment and pulls out the court, date, cited cases and the laws it invokes, including the 2024 switch from IPC/CrPC to BNS/BNSS. I checked every comparable open dataset: none has citation graphs, section tags and that IPC → BNS mapping together.</p>
+            <p>There's no AI guessing involved. Every field comes from a written rule, so running it twice gives exactly the same result. 97 automated tests hold it to that, and the code is open source under Apache-2.0.</p>
 
             <ul class="credential-row">
               <li><span class="credential-key">DOI</span><a class="credential-val" href="https://doi.org/10.57967/hf/9847" target="_blank" rel="noopener">10.57967/hf/9847</a></li>
@@ -103,11 +103,11 @@
               <li><span class="metric-num">14,678</span><span class="metric-label">Judgments processed</span></li>
               <li><span class="metric-num">1,700+</span><span class="metric-label">Hugging Face downloads</span></li>
               <li><span class="metric-num">18.97M</span><span class="metric-label">Similarity edges</span></li>
-              <li><span class="metric-num">0</span><span class="metric-label">Duplicate IDs</span></li>
+              <li><span class="metric-num">93.3%</span><span class="metric-label">Metadata complete</span></li>
             </ul>
 
             <ul class="tech-chips">
-              <li>Python</li><li>NLP</li><li>Citation graphs</li>
+              <li>Python</li><li>Rule-based extraction</li><li>Citation graphs</li>
             </ul>
             <div class="project-links">
               <a href="https://github.com/Viverun/jits-data-pipeline" target="_blank" rel="noopener">Code ↗</a>
@@ -138,11 +138,11 @@
             <p class="project-tag">Research · Particle physics</p>
             <h3>Hidden Vertex</h3>
             <p>The Large Hadron Collider throws away almost all of its collision data, keeping only events that match what physicists expect to see. Anything truly new could be lost.</p>
-            <p>Hidden Vertex trains models on ordinary collisions only, so anything they can't explain stands out. Three parts in, the result is still negative, and every pass mark was set before the results. Part 2's graph autoencoder scored 0.40–0.44 AUC, worse than chance. Part 3 tried jet-level features, a Wasserstein-normalised autoencoder and a weakly supervised bump hunt: the best reached 0.76. One simple variable, average transverse momentum per particle, still scores 0.811.</p>
+            <p>Hidden Vertex trains models on ordinary collisions only, so anything they can't explain stands out. The project is complete, and the result is negative: no learned model beat a simple baseline, and every pass mark was set before the results came in. Part 2's graph autoencoder scored 0.40–0.44 AUC, worse than chance. Part 3 tried jet-level features, a Wasserstein-normalised autoencoder and a weakly supervised bump hunt: the best reached 0.76. One simple variable, average transverse momentum per particle, scores 0.811. The code, models and baselines are published as a benchmark for the next attempt.</p>
 
             <ul class="credential-row">
               <li><span class="credential-key">DOI</span><a class="credential-val" href="https://doi.org/10.5281/zenodo.23432779" target="_blank" rel="noopener">10.5281/zenodo.23432779</a></li>
-              <li><span class="credential-key">Paper</span><a class="credential-val" href="https://scholar.google.com/citations?user=9igt0b4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a></li>
+              <li><span class="credential-key">Paper</span><a class="credential-val" href="/papers/hidden-vertex.pdf" target="_blank" rel="noopener">Preprint v2 (PDF) ↗</a></li>
             </ul>
 
             <ul class="metric-grid">
