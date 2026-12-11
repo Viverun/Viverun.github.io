@@ -33,7 +33,7 @@
 
 <!-- ?v= is bumped whenever the stylesheet changes, so a returning visitor
      never pairs new HTML with a cached old stylesheet. -->
-<link rel="stylesheet" href="assets/style.css?v=19" />
+<link rel="stylesheet" href="assets/style.css?v=20" />
 
 </head>
 <body>
@@ -73,6 +73,7 @@
         <div class="hero-actions">
           <a href="#projects" class="btn btn-primary only-wide">See the work</a>
           <a href="#about" class="btn btn-primary only-narrow">About me</a>
+          <a href="#research" class="btn btn-ghost">Check the research</a>
           <a href="/devlith/" class="btn btn-ghost">Read the journal</a>
         </div>
       </div>
@@ -235,10 +236,118 @@
     </div>
   </section>
 
-  <!-- ===================================================== CAPABILITIES -->
-  <section class="section section-tight section-alt" id="capabilities">
+  <!-- ===================================================== RESEARCH -->
+  <!-- Written in ASD-STE100 Simplified Technical English: one idea per sentence,
+       short active sentences, common words, every technical term explained once. -->
+  <section class="section section-alt" id="research">
     <div class="section-inner">
-      <p class="eyebrow">02 / Capabilities</p>
+      <p class="eyebrow">02 / Research</p>
+      <h2 class="section-title">What I study, and what I found</h2>
+      <p class="research-intro">Each entry gives the question, the method and the result. I use simple English, so you do not have to be an expert to read it.</p>
+
+      <ol class="research-list">
+
+        <!-- ---------- Hidden Vertex ---------- -->
+        <li class="research-item">
+          <div class="research-meta">
+            <span class="research-status is-done">Complete</span>
+            <span class="research-kind">Preprint · 2026</span>
+            <span class="research-kind">Particle physics</span>
+          </div>
+          <div class="research-body">
+            <h3>Hidden Vertex</h3>
+            <dl class="research-rows">
+              <dt>Question</dt>
+              <dd>Can a model find new particles in collider data if it learns only from normal collisions?</dd>
+              <dt>Method</dt>
+              <dd>I changed each collision into a graph of particles. I trained graph autoencoders on normal collisions only. An autoencoder copies its input. When the copy is bad, the event is unusual. I set the pass mark before I looked at the results.</dd>
+              <dt>Result</dt>
+              <dd>No model passed. The best model got an AUC of 0.76. AUC measures how well a score separates two groups: 1.0 is perfect and 0.5 is a guess. One simple value, the mean momentum per particle, got 0.811.</dd>
+              <dt>Why it matters</dt>
+              <dd>A negative result shows other researchers which method does not work, and why. I published the code, the models and the baselines, so that they can compare their methods.</dd>
+            </dl>
+            <div class="project-links">
+              <a href="https://doi.org/10.5281/zenodo.23432779" target="_blank" rel="noopener">Paper (DOI) ↗</a>
+              <a href="https://github.com/Viverun/Hidden-Vertex" target="_blank" rel="noopener">Code ↗</a>
+              <a href="#p-hidden-vertex">Project details ↑</a>
+            </div>
+          </div>
+        </li>
+
+        <!-- ---------- JITS Legal ---------- -->
+        <li class="research-item">
+          <div class="research-meta">
+            <span class="research-status is-done">Published</span>
+            <span class="research-kind">Preprint + dataset · 2026</span>
+            <span class="research-kind">Legal data</span>
+          </div>
+          <div class="research-body">
+            <h3>JITS Legal</h3>
+            <dl class="research-rows">
+              <dt>Question</dt>
+              <dd>Can written rules, with no AI model, change Indian court judgments into reliable data?</dd>
+              <dt>Method</dt>
+              <dd>I wrote rules that find the court, the date, the cited cases and the laws in each judgment. The rules also connect the old criminal laws (IPC, CrPC) to the new laws of 2024 (BNS, BNSS). The same input always gives the same output. 97 automated tests check this.</dd>
+              <dt>Result</dt>
+              <dd>The pipeline read 14,678 judgments and released 14,037 of them. For 93.3% of the judgments, it found all three: the court, the date and the case number. People downloaded the dataset more than 1,700 times.</dd>
+              <dt>Why it matters</dt>
+              <dd>I compared it with all similar open datasets. No other one gives citation links, law tags and the 2024 law changes together.</dd>
+            </dl>
+            <div class="project-links">
+              <a href="https://doi.org/10.5281/zenodo.24660672" target="_blank" rel="noopener">Paper (DOI) ↗</a>
+              <a href="https://doi.org/10.57967/hf/9847" target="_blank" rel="noopener">Dataset (DOI) ↗</a>
+              <a href="#p-jits">Project details ↑</a>
+            </div>
+          </div>
+        </li>
+
+        <!-- ---------- Backdoor detection (draft: no results until public) ---------- -->
+        <li class="research-item">
+          <div class="research-meta">
+            <span class="research-status is-draft">Draft</span>
+            <span class="research-kind">Paper · 2026</span>
+            <span class="research-kind">AI safety</span>
+          </div>
+          <div class="research-body">
+            <h3>Look Outside Before You Look Inside</h3>
+            <dl class="research-rows">
+              <dt>Question</dt>
+              <dd>A backdoor is a hidden trigger that makes an AI model give a bad answer. One published method finds backdoors from inside the model. Can simple checks on the question or the answer find them equally well?</dd>
+              <dt>Method</dt>
+              <dd>I trained models with known backdoors. I tested the published method and simple checks on the same models. I wrote down my choices and predictions before I ran the tests.</dd>
+              <dt>Status</dt>
+              <dd>This is a draft. I shared an early version with the author of the method that I test. I will add the results and the code when the paper is public.</dd>
+            </dl>
+          </div>
+        </li>
+
+        <!-- ---------- Model testing notes ---------- -->
+        <li class="research-item">
+          <div class="research-meta">
+            <span class="research-status">Ongoing</span>
+            <span class="research-kind">Notes</span>
+            <span class="research-kind">AI models</span>
+          </div>
+          <div class="research-body">
+            <h3>Model testing notes</h3>
+            <dl class="research-rows">
+              <dt>What it is</dt>
+              <dd>I test AI models on hard maths and code. I can check each answer. I record where each model fails. For example, I ran a 26-billion-parameter model on a laptop with no graphics card.</dd>
+            </dl>
+            <div class="project-links">
+              <a href="/model-testing/">Read the notes →</a>
+            </div>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================================================== CAPABILITIES -->
+  <section class="section section-tight" id="capabilities">
+    <div class="section-inner">
+      <p class="eyebrow">03 / Capabilities</p>
       <h2 class="section-title">What I work with, and where to see it</h2>
 
       <ul class="cap-list">
@@ -275,10 +384,10 @@
   </section>
 
   <!-- ===================================================== ABOUT -->
-  <section class="section section-wide" id="about">
+  <section class="section section-wide section-alt" id="about">
     <div class="section-inner about-grid">
       <div class="about-copy">
-        <p class="eyebrow">03 / About</p>
+        <p class="eyebrow">04 / About</p>
         <h2 class="section-title">Hi, I'm Jamil.</h2>
         <p>I'm a Computer Engineering student who likes building things that hold up under scrutiny.</p>
         <p>Most of my work circles one question: when a system hands you an answer, how do you know it's right? Producing answers has become cheap. Checking them, and knowing what to throw away, is where the real thinking happens. That's what draws me to agent systems: they give software room for a second opinion.</p>
@@ -296,10 +405,10 @@
   </section>
 
   <!-- ===================================================== WRITING -->
-  <section class="section section-wide section-alt" id="writing">
+  <section class="section section-wide" id="writing">
     <div class="section-inner writing-grid">
       <div>
-        <p class="eyebrow">04 / Writing</p>
+        <p class="eyebrow">05 / Writing</p>
         <h2 class="section-title">I also write to think.</h2>
         <p class="writing-sub">Devlith is my journal: what I'm building, what I'm learning, and what I'm thinking along the way.</p>
         <a href="/devlith/" class="btn btn-primary">Read the journal →</a>
@@ -316,9 +425,9 @@
   </section>
 
   <!-- ===================================================== CONTACT -->
-  <section class="section section-tight" id="contact">
+  <section class="section section-tight section-alt" id="contact">
     <div class="section-inner contact-inner">
-      <p class="eyebrow">05 / Contact</p>
+      <p class="eyebrow">06 / Contact</p>
       <h2 class="contact-title">Open to AI internships.</h2>
       <p class="contact-sub">Email is fastest. I reply to anything specific.</p>
 
@@ -338,6 +447,7 @@
   <div class="section-inner footer-inner">
     <nav class="footer-nav" aria-label="Sections">
       <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
       <a href="#capabilities">Capabilities</a>
       <a href="#about">About</a>
       <a href="#writing">Writing</a>
